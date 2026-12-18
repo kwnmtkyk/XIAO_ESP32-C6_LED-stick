@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grove RGB LED / 出力先とスティック別カラー</title>
+<style>
+:root{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;background:#f3f5f2;color:#19382f;font-synthesis:none}*{box-sizing:border-box}body{margin:0}header{background:#173f35;color:#f4fff6;padding:30px max(24px,calc((100vw - 1040px)/2))}header .row{display:flex;justify-content:space-between;align-items:center;gap:20px}.eyebrow{font-size:10px;letter-spacing:.18em;opacity:.65}h1{font-size:28px;font-weight:600;margin:12px 0 8px}header p{color:#b9d1c0;margin:0;font-size:13px}.badge{font-size:12px;border:1px solid #ffffff35;border-radius:24px;padding:9px 14px;white-space:nowrap}.badge.live{color:#adf7be;background:#ffffff12}main{max-width:1088px;margin:auto;padding:24px}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}.toolbar p{font-size:12px;color:#607568}button{font:inherit;font-size:13px;border:1px solid #b7cbb9;border-radius:8px;padding:11px 15px;background:white;color:#234e3b;cursor:pointer}button:hover{background:#e7eee5}button:disabled{opacity:.4;cursor:default}button.primary{background:#21533d;color:white;border-color:#21533d}.actions{display:flex;gap:8px}.layout{display:grid;grid-template-columns:1fr 1fr;gap:20px}.card{background:white;border:1px solid #dce6da;border-radius:15px;padding:26px;min-width:0}h2{font-size:16px;margin:0 0 24px;font-weight:600}.control{margin:23px 0}.control label{display:flex;align-items:center;justify-content:space-between;font-size:13px}.control output{font-variant-numeric:tabular-nums;font-size:13px;background:#f0f4ef;min-width:50px;padding:4px 8px;text-align:right;border-radius:5px}input[type=range]{width:100%;height:28px;margin:12px 0 0;cursor:pointer;accent-color:#286c4d}#r{accent-color:#c25c51}#g{accent-color:#4d9b67}#b{accent-color:#507fb7}.swatch{display:inline-block;width:8px;height:8px;margin-right:9px;border-radius:3px;background:#c25c51}.green{background:#4d9b67}.blue{background:#507fb7}.sub{font-size:11px;color:#728475;line-height:1.8}.divider{border-top:1px solid #e6ece2;margin-top:26px;padding-top:3px}.preview{background:#17231f;min-height:230px;border-radius:12px;display:flex;align-items:center;justify-content:center;padding:24px;margin-bottom:18px}.stick{border:1px solid #ffffff28;border-radius:10px;background:#24372d;display:flex;align-items:center;gap:7px;padding:20px 12px;width:100%;max-width:390px}.pixel{background:#20251f;border:1px solid #ffffff30;aspect-ratio:1;border-radius:5px;flex:1;min-width:0}.preview-label{font-size:11px;color:#8faaa0;letter-spacing:.1em;margin-bottom:12px}.chip{width:25px;height:25px;border:1px solid #ccd7ca;border-radius:6px;display:inline-block;vertical-align:middle;margin-right:10px}.desired{font-size:13px;font-variant-numeric:tabular-nums}.applied{background:#eff5ec;border-radius:8px;padding:15px;margin-top:20px;font-size:12px;line-height:1.8}.applied strong{font-weight:600}.presets{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.presets button{font-size:12px;padding:8px 12px}.off{width:100%;margin-top:22px;color:#973d31;border-color:#e0bcb5;background:#fff9f6;font-weight:600}.notice{margin-top:20px;padding:14px 17px;border-radius:9px;background:#e5eee2;font-size:13px;line-height:1.8}.notice.warn{background:#fff0d8;color:#805c23}footer{font-size:11px;color:#6d8071;line-height:1.9;margin-top:18px}details{font-size:12px;color:#687e6b;margin-top:14px}pre{font-size:11px;white-space:pre-wrap;overflow-wrap:anywhere;background:#eaf0e6;padding:12px;border-radius:7px}fieldset{padding:0;border:0;margin:0;min-width:0}fieldset:disabled{opacity:.55}@media(max-width:720px){.layout{grid-template-columns:1fr}header{padding:24px}h1{font-size:24px}.card{padding:22px}.preview{min-height:180px}.toolbar{align-items:flex-start}}@media(prefers-reduced-motion:no-preference){.pixel{transition:background-color .1s,box-shadow .1s}}
+
+[hidden]{display:none!important}.tabs{display:flex;gap:5px;padding:5px;background:#e7eee4;border-radius:11px;margin-bottom:20px;width:fit-content;max-width:100%}.tabs button{background:transparent;border-color:transparent;color:#607767}.tabs button[aria-selected=true]{background:white;color:#21533d;box-shadow:0 2px 5px #153a1810;font-weight:600}.led-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:14px 0 20px}.led-choice{padding:9px 4px;font-size:12px;text-align:center}.led-choice[aria-pressed=true]{outline:2px solid #2f714b;outline-offset:1px}.led-choice i{display:block;width:20px;height:20px;margin:0 auto 6px;border:1px solid #bbc8b8;border-radius:5px}.picker-row{display:flex;justify-content:space-between;align-items:center;font-size:12px;margin:18px 0}input[type=color]{width:55px;height:35px;padding:2px;border:1px solid #b7cbb9;background:white;border-radius:6px;cursor:pointer}#pr{accent-color:#c25c51}#pg{accent-color:#4d9b67}#pb{accent-color:#507fb7}.pixel.selected{outline:2px solid #d7e7d3;outline-offset:3px}.pixel{cursor:pointer}.applied{overflow-wrap:anywhere}.selection-tools{display:flex;gap:8px;flex-wrap:wrap}.sub strong{font-weight:600;color:#31523c}@media(max-width:420px){.tabs{width:100%}.tabs button{flex:1;padding:10px 8px;font-size:12px}.led-grid{gap:6px}}
+select{font:inherit;font-size:13px;padding:10px;border:1px solid #b7cbb9;border-radius:7px;background:white;color:#234e3b;max-width:100%}.flow-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:20px 0;font-size:13px}.flow-colors{display:grid;grid-template-columns:1fr 1fr;gap:12px}.flow-color{background:#f3f6ef;border-radius:9px;padding:16px;font-size:12px}.flow-color label{display:block;margin-bottom:12px}.flow-color input{width:100%;height:45px}.flow-color output{display:block;margin-top:9px;font-size:11px;font-variant-numeric:tabular-nums}.tabs{flex-wrap:wrap}@media(max-width:420px){.tabs button{font-size:11px;padding:10px 7px}.flow-row{align-items:flex-start}}
+.targets{background:white;border:1px solid #dce6da;border-radius:12px;padding:18px 20px;margin-bottom:20px}.targets legend{font-size:13px;font-weight:600;padding:0 6px}.target-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.target-choice{display:flex;align-items:center;gap:9px;border:1px solid #d5e0d0;border-radius:8px;padding:12px 14px;cursor:pointer;font-size:13px;background:#f6f8f3}.target-choice input{width:17px;height:17px;accent-color:#21533d}.target-actions{display:flex;gap:6px;margin-left:auto}.target-actions button{font-size:12px;padding:9px 12px}.target-summary{font-size:12px;color:#536e59;margin:12px 0 0}.stick.not-selected{opacity:.3}.selection-note{font-size:11px;color:#748372;line-height:1.8;margin:9px 0 0}@media(max-width:600px){.target-choice{flex:1;padding:10px 8px;font-size:12px;justify-content:center}.target-actions{width:100%;margin-left:0}.targets{padding:15px}}
+.strip-choice-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}.strip-choice{padding:14px 8px;font-size:12px}.strip-choice[aria-pressed=true]{outline:2px solid #2f714b;outline-offset:1px}.strip-choice i{display:block;width:28px;height:28px;margin:0 auto 9px;border:1px solid #bbcab8;border-radius:6px}.stick.editing-strip{outline:2px solid #cee7c9;outline-offset:4px}#sr{accent-color:#c25c51}#sg{accent-color:#4d9b67}#sb{accent-color:#507fb7}
+</style>
+<header><div class="row"><div><div class="eyebrow">XIAO ESP32-C6 / GROVE LAB</div><h1>光を、混ぜてみよう。</h1><p>RGB LED Stick 10 · 1本・2本・3本を選んで操作</p></div><div class="badge" id="badge">USB未接続</div></div></header>
+<main><div class="toolbar"><p>D0 + D1 + D2 / GPIO0 + GPIO1 + GPIO2 · 全体 / LED個別 / 流れる光 / スティック別 · テスト出力上限 1本あたり約3.9%</p><div class="actions"><button class="primary" id="connect">USBに接続</button><button id="disconnect" disabled>切断</button></div></div>
+<fieldset id="targets" class="targets" disabled><legend>点灯するスティック</legend><div class="target-row"><label class="target-choice"><input type="checkbox" id="target0" checked>1本目 / D0</label><label class="target-choice"><input type="checkbox" id="target1" checked>2本目 / D1</label><label class="target-choice"><input type="checkbox" id="target2" checked>3本目 / D2</label><div class="target-actions"><button type="button" id="selectAll">すべて選ぶ</button><button type="button" id="selectNone">すべて外す</button></div></div><p class="target-summary" id="selectionSummary">選択中：1本目・2本目・3本目</p><p class="selection-note">チェックを外すと、そのスティックだけ消灯します。色・明るさは保持され、チェックを戻すと再び点灯します。全モード共通です。選択数によらず出力上限は約3.9%のままです。</p></fieldset>
+<div class="tabs" role="tablist" aria-label="LED制御モード"><button id="tabAll" role="tab" aria-selected="true" aria-controls="panelAll">スティック全体</button><button id="tabPixels" role="tab" aria-selected="false" aria-controls="panelPixels" tabindex="-1">LED個別</button><button id="tabFlow" role="tab" aria-selected="false" aria-controls="panelFlow" tabindex="-1">流れる光</button><button id="tabStrips" role="tab" aria-selected="false" aria-controls="panelStrips" tabindex="-1">スティック別の色</button></div>
+<div class="layout"><section class="card"><h2 id="controlHeading">選んだスティックを同じ色に</h2><fieldset id="controls" disabled><div id="panelAll" role="tabpanel" aria-labelledby="tabAll">
+<div class="control"><label for="r"><span><i class="swatch"></i>赤 / RED</span><output id="rValue" for="r">255</output></label><input id="r" type="range" min="0" max="255" value="255"></div>
+<div class="control"><label for="g"><span><i class="swatch green"></i>緑 / GREEN</span><output id="gValue" for="g">80</output></label><input id="g" type="range" min="0" max="255" value="80"></div>
+<div class="control"><label for="b"><span><i class="swatch blue"></i>青 / BLUE</span><output id="bValue" for="b">20</output></label><input id="b" type="range" min="0" max="255" value="20"></div>
+</div><div id="panelPixels" role="tabpanel" aria-labelledby="tabPixels" hidden>
+<p class="sub">LED番号を選んで色を変えてください。選んだスティックの同じ番号のLEDを一緒に変更します。</p><div class="led-grid" id="ledSelectors"></div>
+<p class="sub"><strong id="selectedLabel">LED 1 の色</strong> · 選ぶだけでは点灯は変わりません。</p>
+<div class="picker-row"><label for="pixelColor">カラーピッカー</label><input id="pixelColor" type="color" value="#ff5014"></div>
+<div class="control"><label for="pr"><span><i class="swatch"></i>赤 / RED</span><output id="prValue" for="pr">255</output></label><input id="pr" type="range" min="0" max="255" value="255"></div>
+<div class="control"><label for="pg"><span><i class="swatch green"></i>緑 / GREEN</span><output id="pgValue" for="pg">80</output></label><input id="pg" type="range" min="0" max="255" value="80"></div>
+<div class="control"><label for="pb"><span><i class="swatch blue"></i>青 / BLUE</span><output id="pbValue" for="pb">20</output></label><input id="pb" type="range" min="0" max="255" value="20"></div>
+<div class="selection-tools"><button id="selectedOff" type="button">このLEDを消灯</button></div>
+<p class="sub">番号はデータの順番です。LED 1を赤、LED 10を青にすると、実物との対応を確認できます。</p>
+</div><div id="panelFlow" role="tabpanel" aria-labelledby="tabFlow" hidden>
+<p class="sub">左＝LED 1、右＝LED 10として動かします。実物の向きに合わせてスティックを置いてください。</p>
+<div class="flow-row"><label for="flowDirection">流れる方向</label><select id="flowDirection"><option value="0">左 → 右</option><option value="1">右 → 左</option><option value="2" selected>往復</option></select></div>
+<div class="flow-row"><label for="flowTrail">残像</label><select id="flowTrail"><option value="1" selected>あり（後ろを徐々に消す）</option><option value="0">なし（1個だけ点灯）</option></select></div>
+<div class="control"><label for="flowSpeed"><span>1個進む間隔</span><output id="flowSpeedValue" for="flowSpeed">150 ms</output></label><input id="flowSpeed" type="range" min="50" max="1000" step="50" value="150"><p class="sub">小さいほど速く、大きいほどゆっくり動きます。</p></div>
+<div class="flow-colors"><div class="flow-color"><label for="flowRightColor">左 → 右の色</label><input id="flowRightColor" type="color" value="#ff3200"><output id="flowRightHex">#FF3200</output></div><div class="flow-color"><label for="flowLeftColor">右 → 左の色</label><input id="flowLeftColor" type="color" value="#0064ff"><output id="flowLeftHex">#0064FF</output></div></div>
+<div class="selection-tools" style="margin-top:16px"><button type="button" id="swapFlowColors">左右の色を入れ替える</button><button type="button" id="restartFlow">先頭から再スタート</button></div>
+<p class="sub">明るさを上げると流れ始めます。往復では折り返しで色が切り替わります。残像ありの場合、前の方向の色もしばらく薄く残ります。</p>
+</div><div id="panelStrips" role="tabpanel" aria-labelledby="tabStrips" hidden>
+<p class="sub">1本目・2本目・3本目に、それぞれ違う色を設定できます。1本の10個は同じ色になります。</p>
+<div class="strip-choice-grid" id="stripSelectors"></div>
+<p class="sub"><strong id="stripEditLabel">1本目 / D0 の色</strong> · 選ぶだけでは色は変わりません。</p>
+<div class="picker-row"><label for="stripColor">カラーピッカー</label><input id="stripColor" type="color" value="#ff0000"></div>
+<div class="control"><label for="sr"><span><i class="swatch"></i>赤 / RED</span><output id="srValue" for="sr">255</output></label><input id="sr" type="range" min="0" max="255" value="255"></div>
+<div class="control"><label for="sg"><span><i class="swatch green"></i>緑 / GREEN</span><output id="sgValue" for="sg">0</output></label><input id="sg" type="range" min="0" max="255" value="0"></div>
+<div class="control"><label for="sb"><span><i class="swatch blue"></i>青 / BLUE</span><output id="sbValue" for="sb">0</output></label><input id="sb" type="range" min="0" max="255" value="0"></div>
+<p class="sub">点灯先チェックを外しているスティックも配色を編集できます。チェックを戻すと、設定した色で点灯します。明るさは3本共通です。</p>
+</div><div class="divider"><div class="control"><label for="brightness"><span>明るさ（選択先で共通）</span><output id="brightnessValue" for="brightness">0%</output></label><input id="brightness" type="range" min="0" max="100" value="0"></div><p class="sub">100%でも、LEDへの出力値は1本あたり最大10/255です。<br>まず明るさを30%程度に上げて試してください。低い値では残像が見えにくい場合があります。<br>タブごとの色は保持され、タブを切り替えるとその色を反映します。</p></div>
+<div class="presets" id="staticPresets"><button type="button" data-rgb="255,0,0">赤</button><button type="button" data-rgb="0,255,0">緑</button><button type="button" data-rgb="0,0,255">青</button><button type="button" data-rgb="255,255,255">白</button></div>
+<button class="off" id="off">すべて消灯する</button></fieldset></section>
+<section class="card"><h2>3本の配色と、反映した指令</h2><div class="preview"><div style="width:100%"><div class="preview-label">COLOR PREVIEW / <span id="previewMode">ALL</span></div><div class="preview-label" style="margin-top:18px">1本目 / D0</div><div class="stick" id="stick" role="img" aria-label="1本目の色プレビュー"></div><div class="preview-label" style="margin-top:22px">2本目 / D1</div><div class="stick" id="stickMirror" role="img" aria-label="2本目の色プレビュー"></div><div class="preview-label" style="margin-top:22px">3本目 / D2</div><div class="stick" id="stickThird" role="img" aria-label="3本目の色プレビュー"></div></div></div><div class="desired"><i class="chip" id="chip"></i><span id="hex">#FF5014</span> · <span id="requested">明るさ 0%</span></div><p class="sub">画面は選択値のイメージです。実際のLEDの色・明るさとは異なります。</p><div class="applied"><strong id="applied">XIAOの応答を待っています</strong><div id="pwm">出力値：—</div><div id="ackTime">最終応答（送信回路3系統確認）：—</div></div><p class="sub">「指令反映」はXIAOからの応答です。実際の発光は目視で確認してください。</p></section></div>
+<p class="notice" id="message" role="status" aria-live="polite">Chrome／EdgeでUSBへ接続してください。発展版04g_RGB_LED_StripColorsスケッチが必要です。</p>
+<details><summary>受信ログを確認</summary><pre id="log">—</pre></details>
+<footer>3本・3.3V給電のテスト用です。スライダーを止めても接続確認の通信を続けます。<br>ブラウザ停止やUSB切断などで指令が5秒以上届かないと、XIAO側で消灯します。バックグラウンドでも消灯する場合があります。<br>配線変更はUSB・電源を外してから。GPIOへ5Vを入力しないでください。ページ内コードは外部通信を行いません。</footer></main>
+<script>
+
+'use strict';
+const $=id=>document.getElementById(id);
+let port=null,reader=null,writer=null,readTask=null,ready=false,busy=false,dirty=false,offWanted=false,stopping=false;
+let pending=null,seq=0,lastAck=0,lastState=null,drainTimer=null;
+let selectionDirty=false;
+let activeMode='all', selectedLED=0, allColor=[255,80,20];
+// 全体色と個別の配色は分けて保持する。タブの往復で個別設定を失わない。
+let pattern=Array.from({length:10},()=>[255,80,20]);
+let selectedStrip=0,stripColors=[[255,0,0],[0,255,0],[0,0,255]];
+const stripButtons=[];
+let flowPreviewEpoch=Date.now();
+const hex=c=>'#'+c.map(v=>v.toString(16).padStart(2,'0')).join('').toUpperCase();
+const previewPixels=[],ledButtons=[],mirrorPixels=[],thirdPixels=[];
+for(let i=0;i<10;i++){
+ const pixel=document.createElement('i');pixel.className='pixel';pixel.setAttribute('title',`LED ${i+1}`);
+ pixel.addEventListener('click',()=>{if(activeMode==='pixels')selectLED(i);});$('stick').append(pixel);previewPixels.push(pixel);
+ const twin=document.createElement('i');twin.className='pixel';twin.setAttribute('title',`2本目 LED ${i+1}`);twin.addEventListener('click',()=>{if(activeMode==='pixels')selectLED(i);});$('stickMirror').append(twin);mirrorPixels.push(twin);
+ const third=document.createElement('i');third.className='pixel';third.setAttribute('title',`3本目 LED ${i+1}`);third.addEventListener('click',()=>{if(activeMode==='pixels')selectLED(i);});$('stickThird').append(third);thirdPixels.push(third);
+ const button=document.createElement('button');button.type='button';button.className='led-choice';button.setAttribute('aria-label',`LED ${i+1} を選択`);
+ const swatch=document.createElement('i');button.append(swatch,document.createTextNode(`LED ${i+1}`));
+ button.addEventListener('click',()=>selectLED(i));$('ledSelectors').append(button);ledButtons.push({button,swatch});
+}
+for(let n=0;n<3;n++){
+ const button=document.createElement('button');button.type='button';button.className='strip-choice';button.setAttribute('aria-label',`${n+1}本目 / D${n} の色を編集`);
+ const swatch=document.createElement('i');button.append(swatch,document.createTextNode(`${n+1}本目 / D${n}`));button.addEventListener('click',()=>selectStrip(n));$('stripSelectors').append(button);stripButtons.push({button,swatch});
+ $(['stick','stickMirror','stickThird'][n]).addEventListener('click',()=>{if(activeMode==='strips')selectStrip(n);});
+}
+function selectStrip(index){selectedStrip=index;syncControls();preview();}
+function syncControls(){
+ ['r','g','b'].forEach((k,i)=>$(k).value=String(allColor[i]));
+ ['pr','pg','pb'].forEach((k,i)=>$(k).value=String(pattern[selectedLED][i]));
+ ['sr','sg','sb'].forEach((k,i)=>$(k).value=String(stripColors[selectedStrip][i]));
+ $('stripColor').value=hex(stripColors[selectedStrip]);$('stripEditLabel').textContent=`${selectedStrip+1}本目 / D${selectedStrip} の色`;
+ $('pixelColor').value=hex(pattern[selectedLED]);$('selectedLabel').textContent=`LED ${selectedLED+1} の色`;
+}
+function selectLED(index){selectedLED=index;syncControls();preview();}
+const modeNames={all:'スティック全体',pixels:'LED個別',flow:'流れる光',strips:'スティック別の色'};
+const modeTabs={all:'tabAll',pixels:'tabPixels',flow:'tabFlow',strips:'tabStrips'};
+const modePanels={all:'panelAll',pixels:'panelPixels',flow:'panelFlow',strips:'panelStrips'};
+function updateTabs(){
+ for(const mode of Object.keys(modeTabs)){
+  $(modeTabs[mode]).setAttribute('aria-selected',String(activeMode===mode));$(modeTabs[mode]).tabIndex=activeMode===mode?0:-1;
+  $(modePanels[mode]).hidden=activeMode!==mode;
+ }
+ $('controlHeading').textContent=activeMode==='all'?'選んだスティックを同じ色に':activeMode==='pixels'?'選んだスティックの同じ番号を変更':activeMode==='strips'?'スティックごとに色をつける':'方向と残像で、光を動かす';
+ $('previewMode').textContent=activeMode==='all'?'ALL':activeMode==='pixels'?'INDIVIDUAL':activeMode==='strips'?'STRIP COLORS':'FLOW';
+ $('staticPresets').hidden=activeMode==='flow';
+}
+function switchMode(mode){
+ if(activeMode===mode)return;
+ activeMode=mode;flowPreviewEpoch=Date.now();updateTabs();syncControls();preview();
+ if(ready){dirty=true;schedule();}
+}
+for(const mode of Object.keys(modeTabs)){
+ $(modeTabs[mode]).addEventListener('click',()=>switchMode(mode));
+ $(modeTabs[mode]).addEventListener('keydown',e=>{
+  if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){
+   e.preventDefault();const modes=Object.keys(modeTabs),index=modes.indexOf(activeMode);
+   const next=e.key==='Home'?0:e.key==='End'?modes.length-1:(index+(e.key==='ArrowRight'?1:modes.length-1))%modes.length;
+   switchMode(modes[next]);$(modeTabs[modes[next]]).focus();
+  }
+ });
+}
+function flowSettings(){return {direction:Number($('flowDirection').value),trail:$('flowTrail').value==='1',step_ms:Number($('flowSpeed').value),colors:[$('flowRightColor').value,$('flowLeftColor').value].map(h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)))};}
+// 受信した位置を基準にプレビューを補間する。実際の点灯更新は基板が行う。
+function flowFrame(){
+ const f=flowSettings();let frame=Array.from({length:10},()=>[0,0,0]),head=f.direction===1?9:0,right=f.direction!==1;
+ let elapsed=Date.now()-flowPreviewEpoch,alreadyRendered=false;
+ if(lastState&&lastState.mode==='flow'&&ready&&!dirty&&JSON.stringify(f)===JSON.stringify({direction:lastState.flow.direction,trail:lastState.flow.trail,step_ms:lastState.flow.step_ms,colors:lastState.flow.colors})){
+  frame=lastState.pixels.map(c=>c.slice());head=lastState.flow.head;right=lastState.flow.moving_right;
+  elapsed=Date.now()-lastAck+lastState.flow.phase_ms;alreadyRendered=true;
+ }
+ function render(){frame=frame.map(c=>c.map(v=>f.trail?Math.floor(v*3/5):0));frame[head]=f.colors[right?0:1].slice();}
+ if(!alreadyRendered)render();
+ let steps=Math.max(0,Math.floor(elapsed/f.step_ms));
+ // 長時間オフラインのプレビューでも処理を増やし続けない。
+ if(steps>200)steps=100+(steps-100)%(f.direction===2?18:10);
+ for(let n=0;n<steps;n++){
+  if(right){if(head<9)head++;else if(f.direction===2){right=false;head--;}else{head=0;frame=frame.map(()=>[0,0,0]);}}
+  else{if(head>0)head--;else if(f.direction===2){right=true;head++;}else{head=9;frame=frame.map(()=>[0,0,0]);}}
+  render();
+ }
+ return frame;
+}
+function selectionMask(){return [0,1,2].reduce((mask,n)=>mask|($('target'+n).checked?(1<<n):0),0);}
+function setSelection(mask){for(let n=0;n<3;n++)$('target'+n).checked=Boolean(mask&(1<<n));}
+function selectionText(mask){const labels=[0,1,2].filter(n=>mask&(1<<n)).map(n=>`${n+1}本目`);return labels.length?labels.join('・'):'なし（全消灯）';}
+function changedSelection(){selectionDirty=true;preview();schedule();}
+for(let n=0;n<3;n++)$('target'+n).addEventListener('change',changedSelection);
+$('selectAll').addEventListener('click',()=>{setSelection(7);changedSelection();});
+$('selectNone').addEventListener('click',()=>{setSelection(0);changedSelection();});
+function desired(){return {mode:activeMode,brightness:Number($('brightness').value),stripColors:stripColors.map(c=>c.slice()),pixels:activeMode==='all'?Array.from({length:10},()=>allColor.slice()):pattern.map(c=>c.slice())};}
+function preview(){
+ const d=desired(),c=activeMode==='all'?allColor:activeMode==='pixels'?pattern[selectedLED]:activeMode==='strips'?stripColors[selectedStrip]:flowSettings().colors[0];
+ if(activeMode==='flow')d.pixels=flowFrame();
+ const mask=selectionMask();$('selectionSummary').textContent='選択中：'+selectionText(mask);
+ for(const [n,id] of ['stick','stickMirror','stickThird'].entries()){$(id).classList.toggle('not-selected',!(mask&(1<<n)));$(id).classList.toggle('editing-strip',activeMode==='strips'&&selectedStrip===n);}
+ $('flowSpeedValue').textContent=$('flowSpeed').value+' ms';$('flowRightHex').textContent=$('flowRightColor').value.toUpperCase();$('flowLeftHex').textContent=$('flowLeftColor').value.toUpperCase();
+ for(const k of ['r','g','b','pr','pg','pb','sr','sg','sb'])$(k+'Value').textContent=$(k).value;
+ $('brightnessValue').textContent=d.brightness+'%';
+ $('hex').textContent=(activeMode==='all'?'全体 ':activeMode==='pixels'?`LED ${selectedLED+1} `:activeMode==='strips'?`${selectedStrip+1}本目 `:'左→右 ')+hex(c);
+ $('chip').style.background=hex(c);$('requested').textContent=`明るさ ${d.brightness}%`;
+ d.pixels.forEach((color,i)=>{
+  [previewPixels,mirrorPixels,thirdPixels].forEach((row,n)=>{
+   const rowColor=activeMode==='strips'?stripColors[n]:color,css=hex(rowColor);
+   const p=row[i],lit=Boolean(mask&(1<<n))&&d.brightness>0&&rowColor.some(v=>v>0);
+   p.style.background=lit?css:'#20251f';p.style.opacity=lit?String(.15+.85*d.brightness/100):'1';
+   p.style.boxShadow=lit?`0 0 ${d.brightness/4}px ${css}`:'none';
+   p.classList.toggle('selected',activeMode==='pixels'&&selectedLED===i);
+  });
+  for(let n=0;n<3;n++){stripButtons[n].swatch.style.background=hex(stripColors[n]);stripButtons[n].button.setAttribute('aria-pressed',String(selectedStrip===n));}
+  ledButtons[i].swatch.style.background=hex(pattern[i]);ledButtons[i].button.setAttribute('aria-pressed',String(selectedLED===i));
+ });
+}
+function message(text,warn=false){$('message').textContent=text;$('message').classList.toggle('warn',warn);}
+
+function compatible(s){
+ const triple=(c,max)=>Array.isArray(c)&&c.length===3&&c.every(v=>Number.isInteger(v)&&v>=0&&v<=max);
+ return s&&s.type==='state'&&s.device==='GROVE_RGB10'&&s.protocol===7&&s.max_pwm===10&&s.leds===10&&s.strips===3&&Number.isInteger(s.mask)&&s.mask>=0&&s.mask<=7&&Array.isArray(s.pins)&&s.pins.length===3&&s.pins[0]===0&&s.pins[1]===1&&s.pins[2]===2&&['all','pixels','flow','strips'].includes(s.mode)&&Number.isInteger(s.id)&&s.id>=0&&Number.isInteger(s.brightness)&&s.brightness>=0&&s.brightness<=100&&Array.isArray(s.pixels)&&s.pixels.length===10&&s.pixels.every(c=>triple(c,255))&&Array.isArray(s.pwm)&&s.pwm.length===10&&s.pwm.every(c=>triple(c,10))&&Array.isArray(s.strip_colors)&&s.strip_colors.length===3&&s.strip_colors.every(c=>triple(c,255))&&Array.isArray(s.tx_ok)&&s.tx_ok.length===3&&s.tx_ok.every(v=>typeof v==='boolean')&&s.flow&&[0,1,2].includes(s.flow.direction)&&typeof s.flow.trail==='boolean'&&Number.isInteger(s.flow.step_ms)&&s.flow.step_ms>=50&&s.flow.step_ms<=1000&&Number.isInteger(s.flow.head)&&s.flow.head>=0&&s.flow.head<10&&typeof s.flow.moving_right==='boolean'&&Number.isInteger(s.flow.phase_ms)&&s.flow.phase_ms>=0&&s.flow.phase_ms<s.flow.step_ms&&Array.isArray(s.flow.colors)&&s.flow.colors.length===2&&s.flow.colors.every(c=>triple(c,255));
+}
+function acceptLine(line){
+ $('log').textContent=line.slice(0,2000);
+ let s;try{s=JSON.parse(line);}catch{return;}
+ if(s.type==='error'){message('XIAOからエラー：'+s.message,true);return;}
+ if(!compatible(s))return;
+ if(s.tx_ok.some(v=>!v)){if(pending&&s.id===pending.id){const p=pending;pending=null;clearTimeout(p.timer);p.reject(Error('LED信号の送信エラーです。切断して基板をリセットしてください。'));}fail(Error('LED信号の送信エラーです。切断して基板をリセットしてください。'));return;}
+ lastState=s;lastAck=Date.now();
+ $('applied').textContent=`指令反映：${modeNames[s.mode]} · 明るさ ${s.brightness}% · 選択 ${selectionText(s.mask)}`;
+ $('pwm').textContent=s.mode==='strips'?s.strip_colors.map((c,n)=>`${n+1}本目 ${hex(c)}${s.mask&(1<<n)?'':'（非選択）'}`).join(' / '):s.mode==='flow'?`先頭：LED ${s.flow.head+1} · ${s.flow.moving_right?'左→右':'右→左'} · 残像${s.flow.trail?'あり':'なし'}`:s.mode==='all'?`全LEDの出力値：${s.pwm[0].join(' / ')}（各0〜10）`:`出力値 LED 1：${s.pwm[0].join(' / ')} / LED 10：${s.pwm[9].join(' / ')}`;
+ $('ackTime').textContent='最終応答（送信回路3系統確認）：'+new Date().toLocaleTimeString('ja-JP',{timeZone:'Asia/Tokyo',hour12:false});
+ if(s.reason==='timeout'){
+  $('brightness').value='0';dirty=false;preview();message('通信が5秒以上止まったため、XIAOが消灯しました。',true);
+ }
+ if(pending&&s.id===pending.id){const p=pending;pending=null;clearTimeout(p.timer);p.resolve(s);}
+}
+function request(command){
+ if(!writer||pending)return Promise.reject(Error('USB通信の準備ができていません'));
+ const id=++seq;
+ return new Promise((resolve,reject)=>{
+  const timer=setTimeout(()=>{if(pending&&pending.id===id){pending=null;reject(Error('XIAOから応答がありません。04g_RGB_LED_StripColorsの書き込みを確認してください'));}},2000);
+  pending={id,resolve,reject,timer};
+  writer.write(new TextEncoder().encode(command(id)+'\n')).catch(error=>{if(pending&&pending.id===id){clearTimeout(timer);pending=null;reject(error);}});
+ });
+}
+function fail(error){ready=false;$('controls').disabled=true;$('targets').disabled=true;$('badge').textContent='通信停止';$('badge').classList.remove('live');message(error.message||'USB通信に失敗しました。切断して再接続してください。',true);}
+
+async function pump(){
+ if(!ready||busy||(!dirty&&!offWanted&&!selectionDirty))return;
+ busy=true;const off=offWanted;offWanted=false;
+ const selecting=!off&&selectionDirty,mask=selectionMask(),d=desired(),flow=flowSettings();
+ if(selecting)selectionDirty=false;else dirty=false;
+ try{
+  await request(id=>off?`OFF ${id}`:selecting?`MASK ${id} ${mask}`:d.mode==='strips'?`STRIPS ${id} ${d.brightness} ${d.stripColors.map(c=>hex(c).slice(1)).join('')}`:d.mode==='flow'?`FLOW ${id} ${d.brightness} ${flow.direction} ${flow.trail?1:0} ${flow.step_ms} ${hex(flow.colors[0]).slice(1)} ${hex(flow.colors[1]).slice(1)}`:d.mode==='all'?`ALL ${id} ${d.pixels[0].join(' ')} ${d.brightness}`:`FRAME ${id} ${d.brightness} ${d.pixels.map(c=>hex(c).slice(1)).join('')}`);
+  message(off?'すべてのLEDを消灯しました。':selecting?`点灯先を変更しました：${selectionText(mask)}`:`${modeNames[d.mode]}の指令を反映しました。`);
+ }catch(error){fail(error);}finally{busy=false;if(dirty||offWanted||selectionDirty)schedule();}
+}
+function schedule(){clearTimeout(drainTimer);drainTimer=setTimeout(pump,80);}
+for(const k of ['r','g','b'])$(k).addEventListener('input',()=>{allColor=['r','g','b'].map(k=>Number($(k).value));preview();dirty=true;schedule();});
+for(const k of ['pr','pg','pb'])$(k).addEventListener('input',()=>{pattern[selectedLED]=['pr','pg','pb'].map(k=>Number($(k).value));$('pixelColor').value=hex(pattern[selectedLED]);preview();dirty=true;schedule();});
+$('pixelColor').addEventListener('input',()=>{const h=$('pixelColor').value;pattern[selectedLED]=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));syncControls();preview();dirty=true;schedule();});
+$('brightness').addEventListener('input',()=>{preview();dirty=true;schedule();});
+for(const button of document.querySelectorAll('[data-rgb]'))button.addEventListener('click',()=>{
+ if(activeMode==='flow')return;
+ const c=button.dataset.rgb.split(',').map(Number);
+ if(activeMode==='all')allColor=c;else if(activeMode==='strips')stripColors[selectedStrip]=c;else pattern[selectedLED]=c;
+ syncControls();preview();dirty=true;schedule();
+});
+for(const id of ['sr','sg','sb'])$(id).addEventListener('input',()=>{stripColors[selectedStrip]=['sr','sg','sb'].map(k=>Number($(k).value));$('stripColor').value=hex(stripColors[selectedStrip]);preview();dirty=true;schedule();});
+$('stripColor').addEventListener('input',()=>{const h=$('stripColor').value;stripColors[selectedStrip]=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));syncControls();preview();dirty=true;schedule();});
+function changedFlow(){flowPreviewEpoch=Date.now();preview();dirty=true;schedule();}
+for(const id of ['flowDirection','flowTrail'])$(id).addEventListener('change',changedFlow);
+for(const id of ['flowSpeed','flowRightColor','flowLeftColor'])$(id).addEventListener('input',changedFlow);
+$('swapFlowColors').addEventListener('click',()=>{const old=$('flowRightColor').value;$('flowRightColor').value=$('flowLeftColor').value;$('flowLeftColor').value=old;changedFlow();});
+$('restartFlow').addEventListener('click',changedFlow);
+$('selectedOff').addEventListener('click',()=>{pattern[selectedLED]=[0,0,0];syncControls();preview();dirty=true;schedule();});
+$('off').addEventListener('click',()=>{$('brightness').value='0';preview();dirty=false;offWanted=true;clearTimeout(drainTimer);pump();});
+async function receive(p){
+ const decoder=new TextDecoder();let buffer='';
+ try{
+  reader=p.readable.getReader();
+  while(!stopping){const {value,done}=await reader.read();if(done)break;buffer+=decoder.decode(value,{stream:true});let end;while((end=buffer.indexOf('\n'))>=0){acceptLine(buffer.slice(0,end).trim());buffer=buffer.slice(end+1);}if(buffer.length>8192)buffer='';}
+ }catch(error){if(!stopping)fail(error);}
+ finally{
+  ready=false;$('controls').disabled=true;$('targets').disabled=true;
+  if(!stopping)fail(Error('USB接続が終了しました。「切断」してから接続し直してください。'));
+  if(pending){const p=pending;pending=null;clearTimeout(p.timer);p.reject(Error('USB接続が終了しました'));}
+  if(reader){reader.releaseLock();reader=null;}
+ }
+}
+async function disconnect(){
+ $('disconnect').disabled=true;ready=false;$('controls').disabled=true;$('targets').disabled=true;clearTimeout(drainTimer);dirty=false;offWanted=false;selectionDirty=false;
+ // 送信中の応答を待ってから消灯する。応答がない場合は基板の5秒タイムアウトが働く。
+ const deadline=Date.now()+2200;
+ while(pending&&Date.now()<deadline)await new Promise(resolve=>setTimeout(resolve,20));
+ if(writer&&!pending){try{await request(id=>`OFF ${id}`);}catch{}}
+ stopping=true;
+ try{if(reader)await reader.cancel();if(readTask)await readTask;}catch{}
+ if(writer){try{writer.releaseLock();}catch{}writer=null;}
+ if(port){try{await port.close();}catch{}port=null;}
+ busy=false;$('connect').disabled=false;$('badge').textContent='USB未接続';$('badge').classList.remove('live');
+ message('USBを切断しました。消灯指令を送信しました。応答が途切れた場合も基板側で5秒後に消灯します。');
+}
+$('connect').addEventListener('click',async()=>{
+ $('connect').disabled=true;stopping=false;
+ try{
+  port=await navigator.serial.requestPort();await port.open({baudRate:115200});
+  writer=port.writable.getWriter();readTask=receive(port);busy=true;
+  const s=await request(id=>`GET ${id}`);
+  activeMode=s.mode;setSelection(s.mask);selectionDirty=false;
+  stripColors=s.strip_colors.map(c=>c.slice());
+  if(s.mode==='all'||s.mode==='pixels'){allColor=s.pixels[0].slice();pattern=s.pixels.map(c=>c.slice());}
+  $('flowDirection').value=String(s.flow.direction);$('flowTrail').value=s.flow.trail?'1':'0';$('flowSpeed').value=String(s.flow.step_ms);
+  $('flowRightColor').value=hex(s.flow.colors[0]);$('flowLeftColor').value=hex(s.flow.colors[1]);flowPreviewEpoch=Date.now();
+  $('brightness').value=String(s.brightness);syncControls();updateTabs();preview();
+  ready=true;$('controls').disabled=false;$('targets').disabled=false;$('disconnect').disabled=false;
+  $('badge').textContent='USB接続中';$('badge').classList.add('live');
+  message('スティック別カラーとチェック選択に対応したスケッチを確認しました。明るさを上げて試してください。');
+ }catch(error){
+  if(port)await disconnect();
+  message(error.name==='NotFoundError'?'USBの選択をキャンセルしました。':'USBへ接続できません：'+error.message+'。他のシリアルモニターを閉じてください。',true);
+  $('connect').disabled=false;
+ }finally{busy=false;}
+});
+$('disconnect').addEventListener('click',disconnect);
+// 一度に1命令だけを送り、返答を確認する。スライダーの途中の値はまとめて最新値を送る。
+setInterval(async()=>{
+ if(!ready||busy||dirty||offWanted||selectionDirty)return;
+ busy=true;try{await request(id=>`GET ${id}`);}catch(error){fail(error);}finally{busy=false;if(dirty||offWanted||selectionDirty)schedule();}
+},1000);
+if(!('serial' in navigator)||!window.isSecureContext){$('connect').disabled=true;message('Mac版Chrome／Edgeで、HTTPSのGitHub Pagesまたはlocalhostから開いてください。',true);}
+preview();
+setInterval(()=>{if(activeMode==='flow')preview();},50);
+
+</script></html>
